@@ -12,7 +12,14 @@ name = "ErdosDimH"
 
 [[lean_lib]]
 name = "ErdosTernary"
-roots = ["ErdosTernary.WP3_Automata.ExactSevenDimension"]
+roots = [
+  "ErdosTernary.WP3_Automata.CarryAutomaton",
+  "ErdosTernary.WP3_Automata.CylinderCover",
+  "ErdosTernary.WP3_Automata.SpectralAndRepresentationBridges",
+  "ErdosTernary.WP3_Automata.UnconditionalHausdorffBound",
+  "ErdosTernary.WP3_Automata.ExactGoldenMeanDimension",
+  "ErdosTernary.WP3_Automata.ExactSevenDimension",
+]
 
 [[lean_lib]]
 name = "Challenge"
