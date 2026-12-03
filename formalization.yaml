@@ -23,7 +23,7 @@ project:
 
 classification:
   arxiv: ["math.DS", "math.CA"]
-  msc2020: ["28A78", "11B83", "37A45"]
+  msc2020: ["28A78", "11B83"]
 
 sources:
   - title: >-
