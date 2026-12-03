@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Hausdorff Dimensions of Cantor Multiplier Intersections"
+  description: >-
+    For the middle-thirds Cantor set C and integer multiplier M >= 2, let
+    C(1, M) = { x in C : M * x in C }. This formalization proves three
+    unconditional Mathlib MeasureTheory.dimH statements: the exact equalities
+    dimH C(1, 4) = log_3(phi) and dimH C(1, 7) = log_3(phi), where
+    phi = (1 + sqrt 5) / 2 is the golden ratio, and the upper bound
+    dimH C(1, 19) <= log_3(25 / 17). The M = 4 and M = 7 equalities identify
+    the golden mean shift as the extremal structure of both multiplier
+    intersections; the M = 19 bound is obtained from a width-3 fractional
+    carry-automaton Collatz-Wielandt certificate. All three results are proved
+    with zero hypotheses beyond the standard Lean axioms propext, Quot.sound
+    and Classical.choice.
+  authors:
+    - "Ezzeldin Ashraf Mohamed Shafey Wahba"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ezzeldin Ashraf Mohamed Shafey Wahba"
+
+classification:
+  arxiv: ["math.DS", "math.CA"]
+  msc2020: ["28A78", "11B83", "37A45"]
+
+sources:
+  - title: >-
+      The Extremal Hausdorff Dimension of Cantor Multiplier Intersections
+      and the Golden Mean Shift
+    authors:
+      - "Ezzeldin Ashraf Mohamed Shafey Wahba"
+    type: preprint
+    id: "doi:10.5281/zenodo.24595631"
+    location: "https://doi.org/10.5281/zenodo.24595631"
+    relationship: formalizes
+    note: >-
+      Source of the three statements: the exact equalities for M = 4 and M = 7
+      and the width-3 certificate bound for M = 19.
+  - title: "Some unconventional problems in number theory"
+    authors:
+      - "Paul Erdős"
+    id: "doi:10.1080/0025570X.1979.11976757"
+    type: article
+    location: "Mathematics Magazine 52 (1979), 67-70"
+    relationship: background
+    note: >-
+      Source of the ternary digit conjecture whose Cantor-set formulation the
+      multiplier intersections C(1, M) encode.
+
+related_formalizations:
+  - id: "https://github.com/ezzasdf/erdos-problem-engine"
+    relationship: adapts
+    note: >-
+      The author Lean 4 development contains these theorems as
+      WP3.CarryAutomata.multiplierFour_dimH_eq_goldenRatio,
+      WP3.CarryAutomata.multiplierSeven_dimH_eq_goldenRatio and
+      WP3.CarryAutomata.multiplierNineteen_dimH_le together with the
+      fractional carry-automaton framework; this entry isolates the three
+      self-contained statements with literal copies of the supporting
+      definitions.
+
+status:
+  scope: >-
+    Formalised: dimH C(1, 4) = log_3(phi), dimH C(1, 7) = log_3(phi), and
+    dimH C(1, 19) <= log_3(25 / 17), unconditionally (zero hypotheses) with
+    the standard Lean axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["DeepSeek V4.1 Flash"]
+      framework: "OpenCode"
+      tool_setup: >-
+        Statements and proofs adapted from the author Lean 4 development;
+        elaborated with Lean 4.36.0 and Mathlib, and checked with Comparator.
+      cost:
+        wall_time: "under one hour"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: >-
+        The agent was asked to isolate the paper's exact dimension theorems
+        into a self-contained Challenge/Solution pair whose Challenge closure
+        depends only on Lean core and Mathlib.
+  spend_usd: "not tracked"
+  notes: >-
+    The author directed the work and reviewed the statements; the proofs were
+    carried over from the existing development and machine-checked.
+
+fidelity:
+  divergences: >-
+    None known. The Lean statements are the literal claims of the cited
+    preprint; the supporting definitions are copied verbatim from the
+    development.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements were reviewed by the author; correctness is established by
+    Lean and Comparator rather than by independent mathematical refereeing.
+
+alignment:
+  namespace: "ErdosDimH"
+  statements:
+    - source: "Exact equality for M = 4 (golden mean shift)"
+      lean: "ErdosDimH.multiplierFour_dimH_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Same statement as the Challenge declaration; proof via the golden mean shift analysis."
+    - source: "Exact equality for M = 7"
+      lean: "ErdosDimH.multiplierSeven_dimH_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Same statement as the Challenge declaration; proof via the run-length-at-least-2 subshift and exact Parry weights."
+    - source: "Upper bound for M = 19"
+      lean: "ErdosDimH.multiplierNineteen_dimH_le"
+      module: "Solution"
+      status: "proved"
+      note: "Same statement as the Challenge declaration; proof via an 8-state fractional Collatz-Wielandt certificate."
+
+acknowledgements: >-
+  The Mathlib community, and the PalomarTemplate project for the submission layout.
