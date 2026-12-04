@@ -29,9 +29,8 @@ and Mathlib; `Solution.lean` supplies the proofs.
 namespace ErdosDimH
 
 /-- Big-endian base-3 evaluation of a digit list. -/
-def evalDigits3 : List ℕ → ℕ
-  | [] => 0
-  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs
+def evalDigits3 (w : List ℕ) : ℕ :=
+  w.foldl (fun acc d => 3 * acc + d) 0
 
 /-- Base-3 value of a word over `{0, 1}` (digits doubled). -/
 def cylinderBase (w : List ℕ) : ℕ :=

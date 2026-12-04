@@ -19,9 +19,8 @@ public section
 namespace ErdosDimH
 
 /-- Big-endian base-3 evaluation of a digit list. -/
-def evalDigits3 : List ℕ → ℕ
-  | [] => 0
-  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs
+def evalDigits3 (w : List ℕ) : ℕ :=
+  w.foldl (fun acc d => 3 * acc + d) 0
 
 /-- Base-3 value of a word over `{0, 1}` (digits doubled). -/
 def cylinderBase (w : List ℕ) : ℕ :=
@@ -46,11 +45,19 @@ noncomputable def dim_growth (lambda : ℝ) : ℝ :=
 
 /-! ## Propositional Bridges to `WP3.CarryAutomata` -/
 
+private theorem foldl_evalDigits3_acc (w : List ℕ) (a : ℕ) :
+    w.foldl (fun acc d => 3 * acc + d) a = a * 3 ^ w.length + WP3.CarryAutomata.evalDigits3 w := by
+  induction w generalizing a with
+  | nil => simp [WP3.CarryAutomata.evalDigits3]
+  | cons x xs ih =>
+    simp only [List.foldl_cons, List.length_cons, WP3.CarryAutomata.evalDigits3, ih]
+    rw [pow_succ]
+    ring
+
 private theorem evalDigits3_eq (w : List ℕ) :
     evalDigits3 w = WP3.CarryAutomata.evalDigits3 w := by
-  induction w with
-  | nil => rfl
-  | cons x xs ih => simp [evalDigits3, WP3.CarryAutomata.evalDigits3, ih]
+  unfold evalDigits3
+  simpa using foldl_evalDigits3_acc w 0
 
 private theorem cylinderBase_eq (w : List ℕ) :
     cylinderBase w = WP3.CarryAutomata.cylinderBase w := by
